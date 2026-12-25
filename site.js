@@ -21,6 +21,6 @@ if(f){var q=new URLSearchParams(location.search).get('f'),i=q&&T('[name=f]').fil
   f.d.min=now.toISOString().slice(0,10);
   var etait=false;var maj=function(){var c=$('[name=f]:checked'),n=Math.max(1,+f.n.value||1),p=+c.dataset.prix,rv=/acces|prestige|vip/.test(c.value);
     $('#b-f').textContent=c.nextElementSibling.textContent;$('#b-n').textContent=n+(n>1?' personnes':' personne');$('#b-t').textContent=p?(p*n).toLocaleString('fr-FR')+' €':'Sur demande';
-    if(rv)f.d.value='2026-12-31';else if(etait)f.d.value='';etait=rv;$('#b-d').textContent=f.d.value?new Date(f.d.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'Date à choisir'};
+    $('#b-a').textContent=p>20?'Acompte à payer en ligne : '+(p*n*.3).toLocaleString('fr-FR')+' €':p?'À régler sur place':'L’équipage vous envoie le prix et le lien de l’acompte';if(rv)f.d.value='2026-12-31';else if(etait)f.d.value='';etait=rv;$('#b-d').textContent=f.d.value?new Date(f.d.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'Date à choisir'};
   f.addEventListener('input',maj);maj();f.addEventListener('submit',function(e){e.preventDefault();$('#merci').hidden=false})}
 })();
